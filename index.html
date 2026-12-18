@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, Meli ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #ffd6e0, transparent 50%),
+                  radial-gradient(circle at bottom right, #ffecd2, transparent 50%),
+                  linear-gradient(135deg, #fff1eb 0%, #ace0f9 0%, #fbc2eb 100%);
+      background-size: 200% 200%;
+      animation: amanecer 14s ease infinite;
+      font-family: 'Montserrat', sans-serif;
+      padding: 25px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo animado de amanecer suave */
+    @keyframes amanecer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Partículas / destellos flotantes de fondo (100% CSS) */
+    .brillos span {
+      position: fixed;
+      display: block;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      box-shadow: 0 0 15px 4px rgba(255, 255, 255, 0.8);
+      animation: flotar 10s linear infinite;
+      bottom: -20px;
+      z-index: 0;
+    }
+
+    .brillos span:nth-child(1) { left: 10%; width: 8px; height: 8px; animation-duration: 9s; animation-delay: 0s; }
+    .brillos span:nth-child(2) { left: 25%; width: 14px; height: 14px; animation-duration: 13s; animation-delay: 2s; }
+    .brillos span:nth-child(3) { left: 45%; width: 6px; height: 6px; animation-duration: 8s; animation-delay: 4s; }
+    .brillos span:nth-child(4) { left: 65%; width: 12px; height: 12px; animation-duration: 11s; animation-delay: 1s; }
+    .brillos span:nth-child(5) { left: 82%; width: 10px; height: 10px; animation-duration: 14s; animation-delay: 3s; }
+    .brillos span:nth-child(6) { left: 92%; width: 7px; height: 7px; animation-duration: 10s; animation-delay: 5s; }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Tarjeta principal con efecto cristal (Glassmorphism) */
+    .carta {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 50px 42px;
+      box-shadow: 0 25px 50px -12px rgba(186, 104, 136, 0.25),
+                  inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      text-align: center;
+      animation: aparecer 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Adorno superior / Sol o destello */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b56576;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(181, 101, 118, 0.2);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .titulo {
+      font-family: 'Sacramento', cursive;
+      font-size: 3.6rem;
+      color: #9e4761;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(158, 71, 97, 0.12);
+    }
+
+    .subtitulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #6d597a;
+      margin-bottom: 28px;
+    }
+
+    .separador {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c97b84, transparent);
+      margin: 0 auto 28px auto;
+    }
+
+    .mensaje {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      line-height: 1.85;
+      color: #4a3f46;
+      text-align: center;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .mensaje p {
+      margin-bottom: 18px;
+    }
+
+    .destacado {
+      color: #9e4761;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* Botón interactivo puro CSS (al pasar el mouse o tocar) */
+    .detalle-contenedor {
+      margin: 25px 0 30px;
+    }
+
+    .boton-oculto {
+      display: none;
+    }
+
+    .etiqueta-boton {
+      display: inline-block;
+      padding: 11px 28px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #c97b84, #9e4761);
+      color: #fff;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(158, 71, 97, 0.28);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .etiqueta-boton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(158, 71, 97, 0.38);
+    }
+
+    .posdata {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #7a4b5c;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 16px;
+      padding: 0 20px;
+      margin-top: 0;
+      border: 1px solid transparent;
+    }
+
+    .boton-oculto:checked ~ .posdata {
+      max-height: 150px;
+      opacity: 1;
+      padding: 16px 20px;
+      margin-top: 18px;
+      border-color: rgba(158, 71, 97, 0.15);
+    }
+
+    .firma {
+      margin-top: 15px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(158, 71, 97, 0.12);
+    }
+
+    .firma span {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8d6e78;
+      margin-bottom: 4px;
+    }
+
+    .firma strong {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.3rem;
+      color: #9e4761;
+      font-weight: 400;
+    }
+
+    @media (max-width: 480px) {
+      .carta {
+        padding: 38px 26px;
+      }
+      .titulo {
+        font-size: 3rem;
+      }
+      .mensaje {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="brillos">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main class="carta">
+    <div class="badge">☀ Buenos días</div>
+    <h1 class="titulo">Hola, Meli</h1>
+    <p class="subtitulo">Ojalá hoy la vida te sonría bonito</p>
+
+    <div class="separador"></div>
+
+    <section class="mensaje">
+      <p>
+        Solo pasaba por aquí para desearte un muy buen día, de esos que empiezan con calma, un buen respiro y la certeza de que todo va a salir bien.
+      </p>
+      <p>
+        No importa cómo esté el cielo hoy, espero que encuentres algo que te saque una sonrisa real. Mereces días ligeros, tranquilos y llenos de <span class="destacado">cosas bonitas</span>.
+      </p>
+    </section>
+
+    <div class="detalle-contenedor">
+      <input type="checkbox" id="abrir-posdata" class="boton-oculto">
+      <label for="abrir-posdata" class="etiqueta-boton">Leer una pequeña nota</label>
+      <div class="posdata">
+        “Nunca olvides lo valiosa que eres ni la luz tan bonita que tienes. Cuídate mucho hoy, Meli.”
+      </div>
+    </div>
+
+    <footer class="firma">
+      <span>Con cariño,</span>
+      <strong>Alguien que te desea lo mejor</strong>
+    </footer>
+  </main>
+
+</body>
+</html>
